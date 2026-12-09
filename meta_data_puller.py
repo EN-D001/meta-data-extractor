@@ -3,6 +3,10 @@ import os
 from PIL import Image
 #imports the key pairs of the image properties i can extract
 from PIL.ExifTags import TAGS,GPSTAGS
+#
+from docx import Document
+#
+from pypdf import PdfReader
 
 importantExif = { #selecting the metadata we actually want
 11: 'ProcessingSoftware',
@@ -20,12 +24,12 @@ importantExif = { #selecting the metadata we actually want
 50936: 'ProfileName',
 }
 
-def extractImg(imageFile): #function for extracting the metadata of an image
-	exif = {}
-	currentImg = Image.open(imageFile) #opens the image file
+def extractImg(path): #function for extracting the metadata of an image
+	metaData = {}
+	currentImg = Image.open(path) #opens the image file
 	exifData = currentImg._getexif()
 	if exifData is None:
-		print('No EXIF data found.')
+		print('No meta data found.')
 		return
 
 	for tag, value in exifData.items():
@@ -36,13 +40,57 @@ def extractImg(imageFile): #function for extracting the metadata of an image
 					gpsInfo = {}
 					for gpsTag in value:
 						gpsDecoded = GPSTAGS.get(gpsTag,gpsTag)
-						gpsInfo[gpsDecoded] = value[gpsTag]
-					exif['GPSInfo'] = gpsInfo
+						print(f"{gpsDecoded}:{value[gpsTag]}")
+					metaData['GPSInfo'] = gpsInfo
 				else:
-					exif[decoded] = value
-	print(exif)
+					print(f"{decoded}:{value}")
 
-#def 
 
-extractImg(r"C:\Users\natee\OneDrive\Pictures\DSCN0021.jpg")
+def extractDocx(path): #function for extracting the metadata of a docx file
+	metaData = {}
+	currentDoc = Document(path)
+	corePropertiesData = currentDoc.core_properties
+	if corePropertiesData is None:
+		print('No meta data found.')
+		return
 
+	metaData = {
+	'Title':corePropertiesData.title,
+	'Author':corePropertiesData.author,
+	'Created':corePropertiesData.created,
+	'Last_modified_by':corePropertiesData.last_modified_by,
+	'Last_printed':corePropertiesData.last_printed,
+	'Modified':corePropertiesData.modified,
+	'Revision':corePropertiesData.revision,
+	'Identifier':corePropertiesData.identifier,
+	'Version':corePropertiesData.version,
+	'Language':corePropertiesData.language,
+	}
+	
+	for key,value in metaData.items():
+		print(f"{key}:{value}")
+	
+def extractpdf(path): #function for extracting the metadata of a docx file
+	metaData = {}
+	currentPdf = PdfReader(path)
+	pdfData = currentPdf.metadata
+	if pdfData is None:
+		print('No meta data found.')
+		return
+	metaData ={
+	'Title':pdfData.title,
+	'Author':pdfData.author,
+	'Subject':pdfData.subject,
+	'Creator':pdfData.creator,
+	'Producer':pdfData.producer,
+	'Creation_date':pdfData.creation_date,
+	'Modification_date':pdfData.modification_date,
+	}
+	
+	for key,value in metaData.items():
+		print(f"{key}:{value}")
+	
+
+#extractImg(r"c:\Users\natee\meta-data-extractor\temp_holder\DSCN0021.jpg")
+#extractDocx(r"C:\Users\natee\OneDrive\cs research list.docx")
+extractpdf(r"C:\Users\natee\OneDrive\Pictures\NASA Space Apps Challenge.pdf")
