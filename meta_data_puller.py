@@ -3,9 +3,9 @@ import os
 from PIL import Image
 #imports the key pairs of the image properties i can extract
 from PIL.ExifTags import TAGS,GPSTAGS
-#
+#imports the library used to read metadata from word docs
 from docx import Document
-#
+#imports the library used to read metadata from pdfs
 from pypdf import PdfReader
 
 importantExif = { #selecting the metadata we actually want
