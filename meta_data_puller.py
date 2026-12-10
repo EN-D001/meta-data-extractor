@@ -7,6 +7,8 @@ from PIL.ExifTags import TAGS,GPSTAGS
 from docx import Document
 #imports the library used to read metadata from pdfs
 from pypdf import PdfReader
+#imports the library used to read metadata from audio files
+from tinytag import TinyTag
 
 importantExif = { #selecting the metadata we actually want
 11: 'ProcessingSoftware',
@@ -90,7 +92,16 @@ def extractpdf(path): #function for extracting the metadata of a docx file
 	for key,value in metaData.items():
 		print(f"{key}:{value}")
 	
+def extractaud(path):
+	#metadata = {}
+	currentAud = TinyTag.get(path)
+	auddata = currentAud.as_dict()
+
+	for key,value in auddata.items():
+		print(f"{key}:{value}")
+	
 
 #extractImg(r"c:\Users\natee\meta-data-extractor\temp_holder\DSCN0021.jpg")
 #extractDocx(r"C:\Users\natee\OneDrive\cs research list.docx")
-extractpdf(r"C:\Users\natee\OneDrive\Pictures\NASA Space Apps Challenge.pdf")
+#extractpdf(r"C:\Users\natee\OneDrive\Pictures\NASA Space Apps Challenge.pdf")
+extractaud(r"C:\Users\natee\Music\Jazz at Mladost Club - C-mol blues.mp3")
