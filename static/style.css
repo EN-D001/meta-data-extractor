@@ -1,0 +1,36 @@
+body {
+	font-family: Chivo, sans-serif;
+	color: #0D1821;
+	background-color: #F0F4EF;
+	margin: 40px;
+}
+h1{
+	text-align:center;
+}
+
+button{
+	background-color: #344966;
+	color: #C6EBBE;
+	padding: 15px;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	text-align:right;
+}
+
+#fileInput::file-selector-button {
+	background-color: #344966;
+	color: #C6EBBE;
+	padding: 15px;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	align-items:left;
+}
+
+pre {
+	margin-top: 20px;
+	background: #B4CDED;
+	padding: 15px;
+	white-space: pre-wrap;
+}
